@@ -212,11 +212,11 @@
           bar.bind("mousedown", function(e) {
             var $doc = $(document);
             isDragg = true;
-            t = parseFloat(bar.css('top'));
-            pageY = e.pageY;
+            var t = parseFloat(bar.css('top'));
+            var pageY = e.pageY;
 
             $doc.bind("mousemove.slimscroll", function(e){
-              currTop = t + e.pageY - pageY;
+              var currTop = t + e.pageY - pageY;
               bar.css('top', currTop);
               scrollContent(0, bar.position().top, false);// scroll content
             });
@@ -294,8 +294,13 @@
         }
         else if (o.start !== 'top')
         {
-          // assume jQuery selector
-          scrollContent($(o.start).position().top, null, true);
+          // assume jQuery selector - validate it's not HTML
+          if (typeof o.start === 'string' && o.start.charAt(0) !== '<') {
+            var startElement = me.find(o.start);
+            if (startElement.length) {
+              scrollContent(startElement.position().top, null, true);
+            }
+          }
 
           // make sure bar stays hidden
           if (!o.alwaysVisible) { bar.hide(); }

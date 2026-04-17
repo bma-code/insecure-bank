@@ -213,11 +213,11 @@
 
         var downhtml,
             uphtml,
-            prefixhtml = '<span class="input-group-addon bootstrap-touchspin-prefix">' + settings.prefix + '</span>',
-            postfixhtml = '<span class="input-group-addon bootstrap-touchspin-postfix">' + settings.postfix + '</span>';
+            prefixhtml = '<span class="input-group-addon bootstrap-touchspin-prefix">' + $('<div>').text(settings.prefix).html() + '</span>',
+            postfixhtml = '<span class="input-group-addon bootstrap-touchspin-postfix">' + $('<div>').text(settings.postfix).html() + '</span>';
 
         if (prev.hasClass('input-group-btn')) {
-          downhtml = '<button class="' + settings.buttondown_class + ' bootstrap-touchspin-down" type="button">-</button>';
+          downhtml = '<button class="' + settings.buttondown_class.replace(/[^a-zA-Z0-9_\- ]/g, '') + ' bootstrap-touchspin-down" type="button">-</button>';
           prev.append(downhtml);
         }
         else {
@@ -226,7 +226,7 @@
         }
 
         if (next.hasClass('input-group-btn')) {
-          uphtml = '<button class="' + settings.buttonup_class + ' bootstrap-touchspin-up" type="button">+</button>';
+          uphtml = '<button class="' + settings.buttonup_class.replace(/[^a-zA-Z0-9_\- ]/g, '') + ' bootstrap-touchspin-up" type="button">+</button>';
           next.prepend(uphtml);
         }
         else {
@@ -241,7 +241,9 @@
       }
 
       function _buildInputGroup() {
-        var html = '<div class="input-group bootstrap-touchspin"><span class="input-group-btn"><button class="' + settings.buttondown_class + ' bootstrap-touchspin-down" type="button">-</button></span><span class="input-group-addon bootstrap-touchspin-prefix">' + settings.prefix + '</span><span class="input-group-addon bootstrap-touchspin-postfix">' + settings.postfix + '</span><span class="input-group-btn"><button class="' + settings.buttonup_class + ' bootstrap-touchspin-up" type="button">+</button></span></div>';
+        var sanitizeClass = function(c) { return c.replace(/[^a-zA-Z0-9_\- ]/g, ''); };
+        var sanitizeHtml = function(s) { return $('<div>').text(s).html(); };
+        var html = '<div class="input-group bootstrap-touchspin"><span class="input-group-btn"><button class="' + sanitizeClass(settings.buttondown_class) + ' bootstrap-touchspin-down" type="button">-</button></span><span class="input-group-addon bootstrap-touchspin-prefix">' + sanitizeHtml(settings.prefix) + '</span><span class="input-group-addon bootstrap-touchspin-postfix">' + sanitizeHtml(settings.postfix) + '</span><span class="input-group-btn"><button class="' + sanitizeClass(settings.buttonup_class) + ' bootstrap-touchspin-up" type="button">+</button></span></div>';
 
         container = $(html).insertBefore(originalinput);
 

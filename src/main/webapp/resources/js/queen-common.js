@@ -82,11 +82,16 @@ $(document).ready(function(){
 	var skinLogo = localStorage.getItem('queenSkinLogo');
 	var skinLogoDefault = 'assets/img/queenadmin-logo.png';
 
-	if(skin != null) {
-		$('head').append('<link rel="stylesheet" href="' + skin + '" type="text/css" />');
+	if(skin != null && /^assets\/css\/skins\/[\w-]+\.css$/.test(skin)) {
+		var link = document.createElement('link');
+		link.rel = 'stylesheet';
+		link.type = 'text/css';
+		link.href = skin;
+		document.head.appendChild(link);
 	}
 
-	if(skinLogo != null) {
+	var allowedLogos = ['assets/img/queenadmin-logo.png', 'assets/img/queenadmin-logo-white.png'];
+	if(skinLogo != null && allowedLogos.indexOf(skinLogo) !== -1) {
 		$('.logo img').attr('src', skinLogo);
 	}
 
@@ -96,7 +101,14 @@ $(document).ready(function(){
 		e.preventDefault();
 
 		resetStyle();
-		$('head').append('<link rel="stylesheet" href="' + $(this).attr('data-skin') + '" type="text/css" />');
+		var skinPath = $(this).attr('data-skin');
+		if(/^assets\/css\/skins\/[\w-]+\.css$/.test(skinPath)) {
+			var link = document.createElement('link');
+			link.rel = 'stylesheet';
+			link.type = 'text/css';
+			link.href = skinPath;
+			document.head.appendChild(link);
+		}
 
 		if(!$(this).hasClass('full-white')) {
 			skinLogo = 'assets/img/queenadmin-logo-white.png';

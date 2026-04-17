@@ -8,7 +8,7 @@ create table account (
     username varchar(80) not null,
     name varchar(80) not null,
     surname varchar(80) not null,
-    password varchar(80) not null,
+    password_hash varchar(255) not null,
     constraint pk_account primary key (username)
 );
 
