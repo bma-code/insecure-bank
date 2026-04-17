@@ -436,7 +436,9 @@
         return step.redirect.call(this, path);
       } else if (step.redirect === true) {
         this._debug("Redirect to " + path);
-        return document.location.href = path;
+        if (path.indexOf('/') === 0 || path.indexOf(document.location.origin) === 0) {
+          return document.location.href = path;
+        }
       }
     };
 
@@ -452,7 +454,8 @@
       var $element, $navigation, $template, $tip, isOrphan, options;
       $(".tour-" + this._options.name).remove();
       options = $.extend({}, this._options);
-      $template = $.isFunction(step.template) ? $(step.template(i, step)) : $(step.template);
+      var templateHtml = $.isFunction(step.template) ? step.template(i, step) : step.template;
+      $template = $($.parseHTML(templateHtml));
       $navigation = $template.find(".popover-navigation");
       isOrphan = this._isOrphan(step);
       if (isOrphan) {
@@ -492,7 +495,7 @@
         trigger: "manual",
         title: step.title,
         content: step.content,
-        html: true,
+        html: false,
         animation: step.animation,
         container: step.container,
         template: step.template,

@@ -1,10 +1,9 @@
-	window.onload = loadScript;
+window.onload = loadScript;
 
 	function loadScript() {
 		var script = document.createElement('script');
 		script.type = 'text/javascript';
-		script.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyBbJ16uUP1tqA_-qsojvMCBV12V71rukHA&sensor=true&' +
-			'callback=initialize';
+		script.src = 'https://maps.googleapis.com/maps/api/js?key=' + window.GOOGLE_MAPS_API_KEY + '&sensor=true&callback=initialize';
 		document.body.appendChild(script);
 	}
 
@@ -147,4 +146,3 @@
 			}
 		});
 	}
-

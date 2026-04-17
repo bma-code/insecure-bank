@@ -94,23 +94,10 @@
             }
 
             // Attach the button object
-            btnGroupContainer.append('<button type="button" class="'
-                                    +btnClass
-                                    +' btn-default btn-sm" title="'
-                                    +button.title
-                                    +'" tabindex="'
-                                    +tabIndex
-                                    +'" data-provider="'
-                                    +ns
-                                    +'" data-handler="'
-                                    +buttonHandler
-                                    +'"'
-                                    +buttonToggle
-                                    +'><span class="'
-                                    +buttonIcon
-                                    +'"></span> '
-                                    +btnText
-                                    +'</button>')
+            var $btn = $('<button type="button"/>').addClass(btnClass + ' btn-default btn-sm').attr({'title': button.title, 'tabindex': tabIndex, 'data-provider': ns, 'data-handler': buttonHandler});
+            if (button.toggle) $btn.attr('data-toggle', 'button');
+            $btn.append($('<span/>').addClass(buttonIcon)).append(' ' + $('<div/>').text(btnText).html());
+            btnGroupContainer.append($btn)
 
             // Register handler and callback
             handler.push(buttonHandler)
@@ -350,7 +337,7 @@
       }
 
       // Build preview element
-      replacementContainer.html(content)
+      replacementContainer.html(DOMPurify.sanitize(content))
 
       if (afterContainer && afterContainer.attr('class') == 'md-footer') {
         // If there is footer element, insert the preview container before it
@@ -671,7 +658,7 @@
             })
 
             // Get the editor content
-            oldElement.html(currentContent)
+            oldElement.html(DOMPurify.sanitize(currentContent))
 
             editor.replaceWith(oldElement)
           } else {

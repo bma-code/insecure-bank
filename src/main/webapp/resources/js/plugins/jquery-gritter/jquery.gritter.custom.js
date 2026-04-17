@@ -108,11 +108,11 @@
 			}
 			
 			// Basics
-			var title = params.title, 
-				text = params.text,
+			var title = params.title ? $('<div/>').text(params.title).html() : params.title,
+				text = $('<div/>').text(params.text).html(),
 				image = params.image || '',
 				sticky = params.sticky || false,
-				item_class = params.class_name || $.gritter.options.class_name,
+				item_class = (params.class_name || $.gritter.options.class_name || '').replace(/[^a-zA-Z0-9_\- ]/g, ''),
 				position = $.gritter.options.position,
 				tpl_close = $.gritter.options.tpl_close || this._tpl_close,
 				time_alive = params.time || '';
@@ -136,7 +136,7 @@
 				this._custom_timer = time_alive;
 			}
 			
-			var image_str = (image != '') ? '<img src="' + image + '" class="gritter-image" />' : '',
+			var image_str = (image != '') ? '<img src="' + $('<div/>').text(image).html() + '" class="gritter-image" />' : '',
 				class_name = (image != '') ? 'gritter-with-image' : 'gritter-without-image';
 			
 			// String replacements on the template
