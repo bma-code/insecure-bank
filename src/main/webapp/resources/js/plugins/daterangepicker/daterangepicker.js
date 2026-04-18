@@ -77,7 +77,7 @@
             }
 
             if (options.applyClass) {
-                this.applyClass = options.applyClass;
+                this.applyClass = String(options.applyClass).replace(/[^a-zA-Z0-9_\-\s]/g, '');
             }
 
             if (options.cancelClass) {
@@ -91,7 +91,7 @@
                 '<div class="ranges">' +
                   '<div class="range_inputs">' +
                     '<div class="daterangepicker_start_input" style="float: left">' +
-                      '<label for="daterangepicker_start">' + this.locale.fromLabel + '</label>' +
+                      '<label for="daterangepicker_start">' + $('<div/>').text(this.locale.fromLabel).html() + '</label>' +
                       '<input class="input-mini" type="text" name="daterangepicker_start" value="" disabled="disabled" />' +
                     '</div>' +
                     '<div class="daterangepicker_end_input" style="float: left; padding-left: 11px">' +
@@ -167,9 +167,9 @@
 
                 var list = '<ul>';
                 for (var range in this.ranges) {
-                    list += '<li>' + range + '</li>';
+                    list += '<li>' + $('<div/>').text(range).html() + '</li>';
                 }
-                list += '<li>' + this.locale.customRangeLabel + '</li>';
+                list += '<li>' + $('<div/>').text(this.locale.customRangeLabel).html() + '</li>';
                 list += '</ul>';
                 this.container.find('.ranges').prepend(list);
             }
@@ -692,7 +692,7 @@
                 if ((!inMinYear || m >= minDate.month()) && (!inMaxYear || m <= maxDate.month())) {
                     monthHtml += "<option value='" + m + "'" +
                         (m === currentMonth ? " selected='selected'" : "") +
-                        ">" + this.locale.monthNames[m] + "</option>";
+                        ">" + $('<div/>').text(this.locale.monthNames[m]).html() + "</option>";
                 }
             }
             monthHtml += "</select>";

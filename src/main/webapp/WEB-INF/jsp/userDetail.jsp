@@ -111,11 +111,11 @@
 											<dt>Register Date:</dt>
 											<dd>09-20-2019</dd>
 											<dt>Username:</dt>
-											<dd>${account.username}</dd>
+											<dd><c:out value="${account.username}"/></dd>
 											<dt>Name:</dt>
-											<dd>${account.name}</dd>
+											<dd><c:out value="${account.name}"/></dd>
 											<dt>Surname:</dt>
-											<dd>${account.surname}</dd>																				
+											<dd><c:out value="${account.surname}"/></dd>																				
 											<dt>Account Type:</dt>
 											<dd>Personal</dd>
 											<dt>Account Status:</dt>
@@ -247,4 +247,3 @@ table th, table td {
 }
 </style>
 <%@ include file="/WEB-INF/jsp/template/footer.jsp"%>
-

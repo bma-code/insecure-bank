@@ -294,8 +294,13 @@
         }
         else if (o.start !== 'top')
         {
-          // assume jQuery selector
-          scrollContent($(o.start).position().top, null, true);
+          // validate selector refers to existing element and is not HTML
+          if (typeof o.start === 'string' && o.start.charAt(0) !== '<') {
+            var $startEl = me.find(o.start);
+            if ($startEl.length) {
+              scrollContent($startEl.position().top, null, true);
+            }
+          }
 
           // make sure bar stays hidden
           if (!o.alwaysVisible) { bar.hide(); }
