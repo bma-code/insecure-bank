@@ -134,7 +134,7 @@
 													<c:forEach items="${firstCashAccountTransfers}" var="firstCashAccountTransfer">
 														<tr>
 															<td><fmt:formatDate pattern="MM-dd-yyyy" value="${firstCashAccountTransfer.date}" /></td>
-															<td>${firstCashAccountTransfer.description}</td>
+															<td><c:out value="${firstCashAccountTransfer.description}"/></td>
 															
 															<c:if test="${firstCashAccountTransfer.amount > 0}">															
 																<td align="right">

@@ -76,11 +76,11 @@
                 });
             }
 
-            if (options.applyClass) {
+            if (options.applyClass && /^[a-zA-Z0-9_\- ]+$/.test(options.applyClass)) {
                 this.applyClass = options.applyClass;
             }
 
-            if (options.cancelClass) {
+            if (options.cancelClass && /^[a-zA-Z0-9_\- ]+$/.test(options.cancelClass)) {
                 this.cancelClass = options.cancelClass;
             }
         }
@@ -167,9 +167,9 @@
 
                 var list = '<ul>';
                 for (var range in this.ranges) {
-                    list += '<li>' + range + '</li>';
+                    list += '<li>' + $('<div/>').text(range).html() + '</li>';
                 }
-                list += '<li>' + this.locale.customRangeLabel + '</li>';
+                list += '<li>' + $('<div/>').text(this.locale.customRangeLabel).html() + '</li>';
                 list += '</ul>';
                 this.container.find('.ranges').prepend(list);
             }
