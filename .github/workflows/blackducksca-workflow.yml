@@ -54,3 +54,17 @@ jobs:
 
           ### FIX PULL REQUEST CREATION: Uncomment below to enable
           # blackducksca_fixpr_enabled: false
+          
+        - name: Find SARIF
+            if: always()
+            run: |
+              echo "==== SARIF FILES ===="
+              find . -iname "*.sarif*" -type f
+
+              echo ""
+              echo "==== BLACKDUCK DIR ===="
+              find .blackduck -type f 2>/dev/null || true
+          
+              echo ""
+              echo "==== BRIDGE DIR ===="
+              find .bridge -type f | grep -i sarif || true
