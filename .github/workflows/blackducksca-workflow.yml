@@ -54,4 +54,18 @@ jobs:
           DETECT_BLACKDUCK_SIGNATURE_SCANNER_SNIPPET_MATCHING: SNIPPET_MATCHING          
           # Generate SARIF
           BLACKDUCKSCA_REPORTS_SARIF_CREATE: true
+          
+- name: Find SARIF
+  if: always()
+  run: |
+    echo "=== SARIF ==="
+    find . -iname "*.sarif*" -type f
 
+    echo "=== REPORT FILES ==="
+    find . -type f | grep -i report
+
+    echo "=== BLACKDUCK ==="
+    find .blackduck -type f 2>/dev/null || true
+
+    echo "=== BRIDGE ==="
+    find .bridge -type f | sort
