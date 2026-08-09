@@ -31,11 +31,6 @@ jobs:
           ### SCANNING: Required fields
           blackducksca_url: ${{ vars.BLACKDUCKSCA_URL }}
           blackducksca_token: ${{ secrets.BLACKDUCKSCA_TOKEN }}
-        env:
-          DETECT_BLACKDUCK_SIGNATURE_SCANNER_SNIPPET_MATCHING: SNIPPET_MATCHING
-          
-          # Generate SARIF
-          BLACKDUCKSCA_REPORTS_SARIF_CREATE: true
             
           ### SCAN CONFIGURATION: Uncomment below to enable
           # blackducksca_waitForScan: true # Wait for scan completion before proceeding
@@ -54,17 +49,9 @@ jobs:
 
           ### FIX PULL REQUEST CREATION: Uncomment below to enable
           # blackducksca_fixpr_enabled: false
-          
-        - name: Find SARIF
-            if: always()
-            run: |
-              echo "==== SARIF FILES ===="
-              find . -iname "*.sarif*" -type f
 
-              echo ""
-              echo "==== BLACKDUCK DIR ===="
-              find .blackduck -type f 2>/dev/null || true
-          
-              echo ""
-              echo "==== BRIDGE DIR ===="
-              find .bridge -type f | grep -i sarif || true
+        env:
+          DETECT_BLACKDUCK_SIGNATURE_SCANNER_SNIPPET_MATCHING: SNIPPET_MATCHING          
+          # Generate SARIF
+          BLACKDUCKSCA_REPORTS_SARIF_CREATE: true
+
