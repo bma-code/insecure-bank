@@ -45,7 +45,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }} # Required when PR comments or sarif reports enabled
 
           ### PULL REQUEST COMMENTS: Uncomment below to enable
-          # blackducksca_prComment_enabled: false
+          blackducksca_prComment_enabled: true
 
           ### FIX PULL REQUEST CREATION: Uncomment below to enable
           # blackducksca_fixpr_enabled: false
