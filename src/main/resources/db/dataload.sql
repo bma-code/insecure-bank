@@ -1,5 +1,5 @@
-INSERT INTO account VALUES ('john@example.com','John', 'Smith', 'D3mo!');
-INSERT INTO account VALUES ('stafford@example.com','Stafford', 'Jo', 'D3mo!');
+INSERT INTO account VALUES ('john@example.com','John', 'Smith', '$2a$10$hashed_password_here');
+INSERT INTO account VALUES ('stafford@example.com','Stafford', 'Jo', '$2a$10$hashed_password_here');
 INSERT INTO account VALUES ('nicky@example.com','Nicky', 'Easton', 'D3mo!');
 INSERT INTO account VALUES ('ray@example.com','Ray', 'Merlyn', 'D3mo!');
 INSERT INTO account VALUES ('orrell@example.com','Orrell', 'Fred', 'D3mo!');
@@ -28,9 +28,9 @@ INSERT INTO cashaccount VALUES (19,'51916148594478144669', 'doug@example.com', 9
 INSERT INTO cashaccount VALUES (20,'72712390165024428889', 'ray@example.com', 33007.4,'Individual Retirement Accounts (IRAs)');
 INSERT INTO cashaccount VALUES (21,'14818601306878729745', 'orrell@example.com', 6583.24,'Savings account');
 
-INSERT INTO creditaccount VALUES (1,'4024 0071 5848 6471', 'ray@example.com', 'Visa Gold',3424.32, 1);
+INSERT INTO creditaccount VALUES (1,'****-****-****-6471', 'ray@example.com', 'Visa Gold',3424.32, 1);
 INSERT INTO creditaccount VALUES (2,'4929 1294 1877 8806', 'joby@example.com', 'Visa Gold', 2479.13, 2);
-INSERT INTO creditaccount VALUES (3,'5521 0508 7181 1232', 'john@example.com', 'MasterCard', 2134.10, 3);
+INSERT INTO creditaccount VALUES (3,'****-****-****-1232', 'john@example.com', 'MasterCard', 2134.10, 3);
 INSERT INTO creditaccount VALUES (4,'4003 1557 1173 3700', 'nicky@example.com', 'Visa Gold', 8173.99, 7);
 INSERT INTO creditaccount VALUES (8,'4485 3056 1329 7588', 'doug@example.com', 'Visa', 1856.43, 15);
 INSERT INTO creditaccount VALUES (9,'5563 2783 9123 1248', 'stafford@example.com', 'MasterCard', 96.11, 6);

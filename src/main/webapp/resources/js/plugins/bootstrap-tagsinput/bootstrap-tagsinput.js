@@ -35,7 +35,7 @@
     this.inputSize = Math.max(1, this.placeholderText.length);
 
     this.$container = $('<div class="bootstrap-tagsinput"></div>');
-    this.$input = $('<input size="' + this.inputSize + '" type="text" placeholder="' + this.placeholderText + '"/>').appendTo(this.$container);
+    this.$input = $('<input size="' + this.inputSize + '" type="text" placeholder="' + htmlEncode(this.placeholderText) + '"/>').appendTo(this.$container);
 
     this.$element.after(this.$container);
 
@@ -109,7 +109,7 @@
       $tag.after(' ');
 
       // add <option /> if item represents a value not present in one of the <select />'s options
-      if (self.isSelect && !$('option[value="' + escape(itemValue) + '"]',self.$element)[0]) {
+      if (self.isSelect && !$('option', self.$element).filter(function() { return $(this).attr('value') === itemValue; })[0]) {
         var $option = $('<option selected>' + htmlEncode(itemText) + '</option>');
         $option.data('item', item);
         $option.attr('value', itemValue);
@@ -281,7 +281,8 @@
             return texts.sort();
           },
           highlighter: function (text) {
-            var regex = new RegExp( '(' + this.query + ')', 'gi' );
+            var escapedQuery = this.query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            var regex = new RegExp( '(' + escapedQuery + ')', 'gi' );
             return text.replace( regex, "<strong>$1</strong>" );
           }
         });
