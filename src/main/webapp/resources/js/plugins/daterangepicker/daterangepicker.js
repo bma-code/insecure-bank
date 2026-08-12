@@ -76,11 +76,11 @@
                 });
             }
 
-            if (options.applyClass) {
+            if (options.applyClass && /^[a-zA-Z0-9_\-\s]+$/.test(options.applyClass)) {
                 this.applyClass = options.applyClass;
             }
 
-            if (options.cancelClass) {
+            if (options.cancelClass && /^[a-zA-Z0-9_\-\s]+$/.test(options.cancelClass)) {
                 this.cancelClass = options.cancelClass;
             }
         }
@@ -165,13 +165,12 @@
                     this.ranges[range] = [start, end];
                 }
 
-                var list = '<ul>';
+                var $list = $('<ul>');
                 for (var range in this.ranges) {
-                    list += '<li>' + range + '</li>';
+                    $('<li>').text(range).appendTo($list);
                 }
-                list += '<li>' + this.locale.customRangeLabel + '</li>';
-                list += '</ul>';
-                this.container.find('.ranges').prepend(list);
+                $('<li>').text(this.locale.customRangeLabel).appendTo($list);
+                this.container.find('.ranges').prepend($list);
             }
 
             if (typeof options.dateLimit == 'object')

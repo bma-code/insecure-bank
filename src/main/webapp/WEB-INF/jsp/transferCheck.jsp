@@ -106,7 +106,7 @@
 											</tr>
 											<tr>
 												<td><label class="col-md-4 control-label">Description</label></td>
-												<td>${transferbean.description}</td>
+												<td><c:out value="${transferbean.description}" /></td>
 											</tr>
 											<tr>
 												<td><label class="col-md-4 control-label">Amount</label></td>
