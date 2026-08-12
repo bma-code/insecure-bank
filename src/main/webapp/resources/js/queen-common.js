@@ -83,7 +83,11 @@ $(document).ready(function(){
 	var skinLogoDefault = 'assets/img/queenadmin-logo.png';
 
 	if(skin != null) {
-		$('head').append('<link rel="stylesheet" href="' + skin + '" type="text/css" />');
+		var link = document.createElement('link');
+		link.rel = 'stylesheet';
+		link.type = 'text/css';
+		link.href = skin;
+		document.head.appendChild(link);
 	}
 
 	if(skinLogo != null) {
@@ -96,7 +100,11 @@ $(document).ready(function(){
 		e.preventDefault();
 
 		resetStyle();
-		$('head').append('<link rel="stylesheet" href="' + $(this).attr('data-skin') + '" type="text/css" />');
+		var link = document.createElement('link');
+		link.rel = 'stylesheet';
+		link.type = 'text/css';
+		link.href = $(this).attr('data-skin');
+		document.head.appendChild(link);
 
 		if(!$(this).hasClass('full-white')) {
 			skinLogo = 'assets/img/queenadmin-logo-white.png';

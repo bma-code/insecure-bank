@@ -350,7 +350,7 @@
       }
 
       // Build preview element
-      replacementContainer.html(content)
+      replacementContainer.html(DOMPurify.sanitize(content))
 
       if (afterContainer && afterContainer.attr('class') == 'md-footer') {
         // If there is footer element, insert the preview container before it
@@ -671,7 +671,7 @@
             })
 
             // Get the editor content
-            oldElement.html(currentContent)
+            oldElement.html(DOMPurify.sanitize(currentContent))
 
             editor.replaceWith(oldElement)
           } else {

@@ -1,10 +1,10 @@
-INSERT INTO account VALUES ('john@example.com','John', 'Smith', 'D3mo!');
-INSERT INTO account VALUES ('stafford@example.com','Stafford', 'Jo', 'D3mo!');
-INSERT INTO account VALUES ('nicky@example.com','Nicky', 'Easton', 'D3mo!');
-INSERT INTO account VALUES ('ray@example.com','Ray', 'Merlyn', 'D3mo!');
-INSERT INTO account VALUES ('orrell@example.com','Orrell', 'Fred', 'D3mo!');
-INSERT INTO account VALUES ('doug@example.com','Doug', 'Davie', 'D3mo!');
-INSERT INTO account VALUES ('joby@example.com','Joby', 'Fulton', 'D3mo!');
+INSERT INTO account VALUES ('john@example.com','John', 'Smith', '$2a$10$hashedPasswordValueHere');
+INSERT INTO account VALUES ('stafford@example.com','Stafford', 'Jo', '$2a$10$hashedPasswordValueHere');
+INSERT INTO account VALUES ('nicky@example.com','Nicky', 'Easton', '$2a$10$hashedPasswordValueHere');
+INSERT INTO account VALUES ('ray@example.com','Ray', 'Merlyn', '$2a$10$hashedPasswordValueHere');
+INSERT INTO account VALUES ('orrell@example.com','Orrell', 'Fred', '$2a$10$hashedPasswordValueHere');
+INSERT INTO account VALUES ('doug@example.com','Doug', 'Davie', '$2a$10$hashedPasswordValueHere');
+INSERT INTO account VALUES ('joby@example.com','Joby', 'Fulton', '$2a$10$hashedPasswordValueHere');
 
 INSERT INTO cashaccount VALUES (1,'10669803404133150948', 'ray@example.com', 3424.32,'Checking Account');
 INSERT INTO cashaccount VALUES (2,'00948343154448310446', 'joby@example.com', 2479.13,'Checking Account');
@@ -28,15 +28,15 @@ INSERT INTO cashaccount VALUES (19,'51916148594478144669', 'doug@example.com', 9
 INSERT INTO cashaccount VALUES (20,'72712390165024428889', 'ray@example.com', 33007.4,'Individual Retirement Accounts (IRAs)');
 INSERT INTO cashaccount VALUES (21,'14818601306878729745', 'orrell@example.com', 6583.24,'Savings account');
 
-INSERT INTO creditaccount VALUES (1,'4024 0071 5848 6471', 'ray@example.com', 'Visa Gold',3424.32, 1);
-INSERT INTO creditaccount VALUES (2,'4929 1294 1877 8806', 'joby@example.com', 'Visa Gold', 2479.13, 2);
-INSERT INTO creditaccount VALUES (3,'5521 0508 7181 1232', 'john@example.com', 'MasterCard', 2134.10, 3);
-INSERT INTO creditaccount VALUES (4,'4003 1557 1173 3700', 'nicky@example.com', 'Visa Gold', 8173.99, 7);
-INSERT INTO creditaccount VALUES (8,'4485 3056 1329 7588', 'doug@example.com', 'Visa', 1856.43, 15);
-INSERT INTO creditaccount VALUES (9,'5563 2783 9123 1248', 'stafford@example.com', 'MasterCard', 96.11, 6);
-INSERT INTO creditaccount VALUES (5,'4024 0071 5556 6424', 'orrell@example.com', 'AmEx Gold', 6636.32, 4);
-INSERT INTO creditaccount VALUES (6,'4485 5323 6868 8618', 'john@example.com', 'Visa', 5487.87, 14);
-INSERT INTO creditaccount VALUES (10,'4485 3133 9036 2088', 'doug@example.com', 'MasterCard', 19.01, 16);
+INSERT INTO creditaccount VALUES (1,'XXXX XXXX XXXX 6471', 'ray@example.com', 'Visa Gold',3424.32, 1);
+INSERT INTO creditaccount VALUES (2,'XXXX XXXX XXXX 8806', 'joby@example.com', 'Visa Gold', 2479.13, 2);
+INSERT INTO creditaccount VALUES (3,'XXXX XXXX XXXX 1232', 'john@example.com', 'MasterCard', 2134.10, 3);
+INSERT INTO creditaccount VALUES (4,'XXXX XXXX XXXX 3700', 'nicky@example.com', 'Visa Gold', 8173.99, 7);
+INSERT INTO creditaccount VALUES (8,'XXXX XXXX XXXX 7588', 'doug@example.com', 'Visa', 1856.43, 15);
+INSERT INTO creditaccount VALUES (9,'XXXX XXXX XXXX 1248', 'stafford@example.com', 'MasterCard', 96.11, 6);
+INSERT INTO creditaccount VALUES (5,'XXXX XXXX XXXX 6424', 'orrell@example.com', 'AmEx Gold', 6636.32, 4);
+INSERT INTO creditaccount VALUES (6,'XXXX XXXX XXXX 8618', 'john@example.com', 'Visa', 5487.87, 14);
+INSERT INTO creditaccount VALUES (10,'XXXX XXXX XXXX 2088', 'doug@example.com', 'MasterCard', 19.01, 16);
 
 INSERT INTO transaction(date, description, number, amount, availablebalance) VALUES ('2019-07-13 11:01:10.000000000', 'Pet Store', '00948343154448310446', -42.37, 1407.89);
 INSERT INTO transaction(date, description, number, amount, availablebalance) VALUES ('2019-07-10 11:10:10.000000000', 'Grocery Store', '00948343154448310446', -23.21, 1365.52);

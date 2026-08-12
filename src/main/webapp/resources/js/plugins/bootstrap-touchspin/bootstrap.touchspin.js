@@ -213,39 +213,51 @@
 
         var downhtml,
             uphtml,
-            prefixhtml = '<span class="input-group-addon bootstrap-touchspin-prefix">' + settings.prefix + '</span>',
-            postfixhtml = '<span class="input-group-addon bootstrap-touchspin-postfix">' + settings.postfix + '</span>';
+            prefixhtml = '<span class="input-group-addon bootstrap-touchspin-prefix"></span>',
+            postfixhtml = '<span class="input-group-addon bootstrap-touchspin-postfix"></span>';
 
         if (prev.hasClass('input-group-btn')) {
-          downhtml = '<button class="' + settings.buttondown_class + ' bootstrap-touchspin-down" type="button">-</button>';
+          var safeButtonDownClass = settings.buttondown_class.replace(/[^a-zA-Z0-9_\-\s]/g, '');
+          downhtml = '<button class="' + safeButtonDownClass + ' bootstrap-touchspin-down" type="button">-</button>';
           prev.append(downhtml);
         }
         else {
-          downhtml = '<span class="input-group-btn"><button class="' + settings.buttondown_class + ' bootstrap-touchspin-down" type="button">-</button></span>';
+          var safeButtonDownClass = settings.buttondown_class.replace(/[^a-zA-Z0-9_\-\s]/g, '');
+          downhtml = '<span class="input-group-btn"><button class="' + safeButtonDownClass + ' bootstrap-touchspin-down" type="button">-</button></span>';
           $(downhtml).insertBefore(originalinput);
         }
 
         if (next.hasClass('input-group-btn')) {
-          uphtml = '<button class="' + settings.buttonup_class + ' bootstrap-touchspin-up" type="button">+</button>';
+          var safeButtonUpClass = settings.buttonup_class.replace(/[^a-zA-Z0-9_\-\s]/g, '');
+          uphtml = '<button class="' + safeButtonUpClass + ' bootstrap-touchspin-up" type="button">+</button>';
           next.prepend(uphtml);
         }
         else {
-          uphtml = '<span class="input-group-btn"><button class="' + settings.buttonup_class + ' bootstrap-touchspin-up" type="button">+</button></span>';
+          var safeButtonUpClass = settings.buttonup_class.replace(/[^a-zA-Z0-9_\-\s]/g, '');
+          uphtml = '<span class="input-group-btn"><button class="' + safeButtonUpClass + ' bootstrap-touchspin-up" type="button">+</button></span>';
           $(uphtml).insertAfter(originalinput);
         }
 
-        $(prefixhtml).insertBefore(originalinput);
-        $(postfixhtml).insertAfter(originalinput);
+        var $prefix = $(prefixhtml);
+        $prefix.text(settings.prefix);
+        $prefix.insertBefore(originalinput);
+        
+        var $postfix = $(postfixhtml);
+        $postfix.text(settings.postfix);
+        $postfix.insertAfter(originalinput);
 
         container = parentelement;
       }
 
       function _buildInputGroup() {
-        var html = '<div class="input-group bootstrap-touchspin"><span class="input-group-btn"><button class="' + settings.buttondown_class + ' bootstrap-touchspin-down" type="button">-</button></span><span class="input-group-addon bootstrap-touchspin-prefix">' + settings.prefix + '</span><span class="input-group-addon bootstrap-touchspin-postfix">' + settings.postfix + '</span><span class="input-group-btn"><button class="' + settings.buttonup_class + ' bootstrap-touchspin-up" type="button">+</button></span></div>';
+        var safeButtonDownClass = settings.buttondown_class.replace(/[^a-zA-Z0-9_\-\s]/g, '');
+        var safeButtonUpClass = settings.buttonup_class.replace(/[^a-zA-Z0-9_\-\s]/g, '');
+        var html = '<div class="input-group bootstrap-touchspin"><span class="input-group-btn"><button class="' + safeButtonDownClass + ' bootstrap-touchspin-down" type="button">-</button></span><span class="input-group-addon bootstrap-touchspin-prefix"></span><span class="input-group-addon bootstrap-touchspin-postfix"></span><span class="input-group-btn"><button class="' + safeButtonUpClass + ' bootstrap-touchspin-up" type="button">+</button></span></div>';
 
         container = $(html).insertBefore(originalinput);
 
-        $('.bootstrap-touchspin-prefix', container).after(originalinput);
+        $('.bootstrap-touchspin-prefix', container).text(settings.prefix).after(originalinput);
+        $('.bootstrap-touchspin-postfix', container).text(settings.postfix);
 
         if (originalinput.hasClass('input-sm')) {
           container.addClass('input-group-sm');

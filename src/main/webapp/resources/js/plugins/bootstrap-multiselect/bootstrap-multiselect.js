@@ -130,7 +130,8 @@
                     else {
                         var selected = '';
                         options.each(function() {
-                            var label = ($(this).attr('label') !== undefined) ? $(this).attr('label') : $(this).html();
+                            var label = ($(this).attr('label') !== undefined) ? $(this).attr('label') : $(this).text();
+                            label = $('<div>').text(label).html(); // HTML encode
 
                             selected += label + ', ';
                         });
@@ -515,7 +516,7 @@
                     .addClass('multiselect-all');
             }
 
-            $('label', $li).append(" " + label);
+            $('label', $li).append(document.createTextNode(" " + label));
 
             this.$ul.append($li);
 
@@ -583,7 +584,8 @@
                     this.$select.prepend('<option value="" disabled="disabled" data-role="divider">');
                 }
                 
-                this.$select.prepend('<option value="' + this.options.selectAllValue + '">' + this.options.selectAllText + '</option>');
+                var $selectAllOption = $('<option></option>').val(this.options.selectAllValue).text(this.options.selectAllText);
+                this.$select.prepend($selectAllOption);
             }
         },
 
@@ -814,12 +816,12 @@
          * @param {Array} dataprovider
          */
         dataprovider: function(dataprovider) {
-            var optionDOM = "";
+            this.$select.empty();
             dataprovider.forEach(function (option) {
-                optionDOM += '<option value="' + option.value + '">' + option.label + '</option>';
-            });
-
-            this.$select.html(optionDOM);
+                var $option = $('<option></option>');
+                $option.val(option.value).text(option.label);
+                this.$select.append($option);
+            }.bind(this));
             this.rebuild();
         },
 
