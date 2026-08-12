@@ -350,7 +350,7 @@
       }
 
       // Build preview element
-      replacementContainer.html(content)
+      replacementContainer.html(typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(content) : $('<div>').text(content).html())
 
       if (afterContainer && afterContainer.attr('class') == 'md-footer') {
         // If there is footer element, insert the preview container before it
@@ -671,7 +671,7 @@
             })
 
             // Get the editor content
-            oldElement.html(currentContent)
+            oldElement.html(typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(currentContent) : $('<div>').text(currentContent).html())
 
             editor.replaceWith(oldElement)
           } else {

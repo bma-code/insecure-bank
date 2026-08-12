@@ -35,7 +35,7 @@
     this.inputSize = Math.max(1, this.placeholderText.length);
 
     this.$container = $('<div class="bootstrap-tagsinput"></div>');
-    this.$input = $('<input size="' + this.inputSize + '" type="text" placeholder="' + this.placeholderText + '"/>').appendTo(this.$container);
+    this.$input = $('<input type="text"/>').attr('size', this.inputSize).attr('placeholder', this.placeholderText).appendTo(this.$container);
 
     this.$element.after(this.$container);
 
@@ -281,8 +281,9 @@
             return texts.sort();
           },
           highlighter: function (text) {
-            var regex = new RegExp( '(' + this.query + ')', 'gi' );
-            return text.replace( regex, "<strong>$1</strong>" );
+            var escapedQuery = htmlEncode(this.query).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            var regex = new RegExp( '(' + escapedQuery + ')', 'gi' );
+            return htmlEncode(text).replace( regex, "<strong>$1</strong>" );
           }
         });
       }

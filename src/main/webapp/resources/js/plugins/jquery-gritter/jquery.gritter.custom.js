@@ -109,7 +109,7 @@
 			
 			// Basics
 			var title = params.title, 
-				text = params.text,
+				text = $('<div>').text(params.text).html(),
 				image = params.image || '',
 				sticky = params.sticky || false,
 				item_class = params.class_name || $.gritter.options.class_name,
@@ -136,12 +136,12 @@
 				this._custom_timer = time_alive;
 			}
 			
-			var image_str = (image != '') ? '<img src="' + image + '" class="gritter-image" />' : '',
+			var image_str = (image != '') ? '<img src="' + $('<div>').text(image).html() + '" class="gritter-image" />' : '',
 				class_name = (image != '') ? 'gritter-with-image' : 'gritter-without-image';
 			
 			// String replacements on the template
 			if(title){
-				title = this._str_replace('[[title]]',title,this._tpl_title);
+				title = this._str_replace('[[title]]',$('<div>').text(title).html(),this._tpl_title);
 			}else{
 				title = '';
 			}

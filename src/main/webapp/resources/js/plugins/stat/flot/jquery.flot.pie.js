@@ -454,8 +454,8 @@ More detail and specific examples can be found in the included HTML file.
 						var x = centerLeft + Math.round(Math.cos(halfAngle) * radius);
 						var y = centerTop + Math.round(Math.sin(halfAngle) * radius) * options.series.pie.tilt;
 						
-						var html = '<span class="pieLabel" id="pieLabel'+index+'" style="position:absolute;top:' + y + 'px;left:' + x + 'px;">' + text + "</span>";
-						target.append(html);
+						var $label = $('<span class="pieLabel"></span>').attr('id', 'pieLabel'+index).css({position: 'absolute', top: y + 'px', left: x + 'px'}).text(text);
+						target.append($label);
 						var label = target.children('#pieLabel'+index);
 						var labelTop = (y - label.height()/2);
 						var labelLeft = (x - label.width()/2);
@@ -472,8 +472,8 @@ More detail and specific examples can be found in the included HTML file.
 							if (c == null) {
 								c = slice.color;
 							}
-							var pos = 'top:'+labelTop+'px;left:'+labelLeft+'px;';
-							$('<div class="pieLabelBackground" style="position:absolute;width:' + label.width() + 'px;height:' + label.height() + 'px;' + pos +'background-color:' + c + ';"> </div>').insertBefore(label).css('opacity', options.series.pie.label.background.opacity);
+							var safeColor = /^#[0-9A-Fa-f]{3,6}$|^rgb\(\d+,\s*\d+,\s*\d+\)$|^rgba\(\d+,\s*\d+,\s*\d+,\s*[\d.]+\)$/.test(c) ? c : '#000';
+							$('<div class="pieLabelBackground"></div>').css({position: 'absolute', width: label.width(), height: label.height(), top: labelTop, left: labelLeft, backgroundColor: safeColor, opacity: options.series.pie.label.background.opacity}).insertBefore(label);
 						}
 					} // end individual label function
 				} // end drawLabels function
@@ -719,7 +719,8 @@ More detail and specific examples can be found in the included HTML file.
 				label: {
 					show: 'auto',
 					formatter: function(label, slice){
-						return '<div style="font-size:x-small;text-align:center;padding:2px;color:'+slice.color+';">'+label+'<br/>'+Math.round(slice.percent)+'%</div>';
+						var escapeHtml = function(text) { return $('<div>').text(text).html(); };
+						return '<div style="font-size:x-small;text-align:center;padding:2px;color:'+escapeHtml(slice.color)+';">'+escapeHtml(label)+'<br/>'+Math.round(slice.percent)+'%</div>';
 					},	// formatter function
 					radius: 1,	// radius at which to place the labels (based on full calculated radius if <=1, or hard pixel value)
 					background: {

@@ -130,7 +130,8 @@
                     else {
                         var selected = '';
                         options.each(function() {
-                            var label = ($(this).attr('label') !== undefined) ? $(this).attr('label') : $(this).html();
+                            var label = ($(this).attr('label') !== undefined) ? $(this).attr('label') : $(this).text();
+                            label = $('<div>').text(label).html();
 
                             selected += label + ', ';
                         });
@@ -163,7 +164,7 @@
              * @returns {String}
              */
             label: function(element){
-                return $(element).attr('label') || $(element).html();
+                return $(element).attr('label') || $(element).text();
             },
             /**
              * Triggered on change of the multiselect.
@@ -515,7 +516,7 @@
                     .addClass('multiselect-all');
             }
 
-            $('label', $li).append(" " + label);
+            $('label', $li).append(document.createTextNode(" " + label));
 
             this.$ul.append($li);
 
@@ -583,7 +584,7 @@
                     this.$select.prepend('<option value="" disabled="disabled" data-role="divider">');
                 }
                 
-                this.$select.prepend('<option value="' + this.options.selectAllValue + '">' + this.options.selectAllText + '</option>');
+                this.$select.prepend($('<option></option>').val(this.options.selectAllValue).text(this.options.selectAllText));
             }
         },
 
@@ -814,12 +815,12 @@
          * @param {Array} dataprovider
          */
         dataprovider: function(dataprovider) {
-            var optionDOM = "";
+            var $options = [];
             dataprovider.forEach(function (option) {
-                optionDOM += '<option value="' + option.value + '">' + option.label + '</option>';
+                var $option = $('<option></option>').val(option.value).text(option.label);
+                $options.push($option);
             });
-
-            this.$select.html(optionDOM);
+            this.$select.empty().append($options);
             this.rebuild();
         },
 
